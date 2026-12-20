@@ -1,0 +1,25 @@
+{
+  "name": "@deidee/dehalo",
+  "version": "0.1.0",
+  "description": "De pseudo-willekeurige, goudgele huisstijlkleur van deNous.",
+  "private": true,
+  "license": "UNLICENSED",
+  "author": "ACJ",
+  "main": "js/dehalo.js",
+  "sass": "scss/dehalo.scss",
+  "style": "css/dehalo.css",
+  "files": ["scss", "js", "css"],
+  "scripts": {
+    "build": "node scripts/build.cjs",
+    "test": "node --test"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/deidee/dehalo.git"
+  },
+  "homepage": "https://github.com/deidee/dehalo#readme",
+  "keywords": ["color", "css", "sass", "scss", "javascript", "denous"],
+  "devDependencies": {
+    "sass": "1.97.3"
+  }
+}

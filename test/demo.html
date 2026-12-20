@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>deHalo — kleurproef</title>
+  <link rel="stylesheet" href="../css/dehalo.css">
+  <style>
+    * { box-sizing: border-box; }
+    body { font: 1rem/1.5 system-ui, sans-serif; margin: 0; color: #171717; background: #fafafa; }
+    main { max-width: 48rem; margin-inline: auto; padding: 2rem 1rem; }
+    h1 { font-size: 2rem; margin: 0; }
+    h2 { font-size: 1rem; margin-top: 2rem; }
+    p { margin: 0 0 1rem; }
+    .controls { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.5rem; }
+    button, select { font: inherit; padding: .35rem .65rem; }
+    :focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+    #palette { display: grid; grid-template-columns: repeat(12, 1fr); margin-top: 1rem; background: white; }
+    #palette > span { aspect-ratio: 1; }
+    #palette.dark { background: black; }
+    .examples { display: flex; align-items: center; flex-wrap: wrap; gap: 1rem; }
+    .swatch { display: inline-block; width: 3rem; height: 3rem; vertical-align: middle; }
+    .examples svg { width: 3rem; height: 3rem; }
+    @media (max-width: 25rem) { #palette { grid-template-columns: repeat(6, 1fr); } }
+  </style>
+</head>
+<body>
+<main>
+  <h1>deHalo</h1>
+  <p>De goudgele huisstijlkleur van deNous.</p>
+  <div class="controls">
+    <button id="generate" type="button">Opnieuw genereren</button>
+    <label for="alpha">Dekking</label>
+    <select id="alpha">
+      <option value=".5" selected>50%</option>
+      <option value="1">100%</option>
+    </select>
+    <label><input id="dark" type="checkbox"> Donkere achtergrond</label>
+  </div>
+  <div id="palette" role="img" aria-label="Kleurproef met 72 pseudo-willekeurige goudgele blokjes"></div>
+  <h2>CSS-classes</h2>
+  <div class="examples">
+    <span class="swatch bg-dehalo" title="bg-dehalo" aria-label="Achtergrond"></span>
+    <span class="swatch bg-dehalo dehalo-t" title="bg-dehalo dehalo-t" aria-label="Halftransparante achtergrond"></span>
+    <span class="swatch border-dehalo" title="border-dehalo" aria-label="Rand"></span>
+    <svg viewBox="0 0 48 48" role="img" aria-label="SVG-vulkleur"><circle cx="24" cy="24" r="20" class="fill-dehalo"/></svg>
+    <svg viewBox="0 0 48 48" role="img" aria-label="SVG-lijnkleur"><circle cx="24" cy="24" r="20" fill="none" class="stroke-dehalo"/></svg>
+    <span style="background:#171717;padding:.4rem"><strong class="text-dehalo">deHalo</strong></span>
+  </div>
+</main>
+<script src="../js/dehalo.js"></script>
+<script>
+    const palette = document.getElementById('palette');
+    const opacity = document.getElementById('alpha');
+    for (let i = 0; i < 72; i++) {
+        const block = document.createElement('span');
+        block.className = 'bg-dehalo';
+        block.setAttribute('data-dehalo', '');
+        palette.append(block);
+    }
+    function generate() { randomizeDeHalo(palette, Number(opacity.value)); }
+    document.getElementById('generate').addEventListener('click', generate);
+    opacity.addEventListener('change', generate);
+    document.getElementById('dark').addEventListener('change', (event) => {
+        palette.classList.toggle('dark', event.target.checked);
+    });
+    generate();
+</script>
+</body>
+</html>

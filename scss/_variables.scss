@@ -1,0 +1,19 @@
+@use "sass:color";
+@use "sass:math";
+
+// Choose uniformly from 224–255, 160–255 and 0–31, inclusive.
+// math.random(n) returns an integer from 1 through n.
+@function deHalo($alpha: 1) {
+  @return rgba(223 + math.random(32), 159 + math.random(96), math.random(32) - 1, $alpha);
+}
+
+$dehalo: deHalo() !default;
+$dehalo-t: color.change($dehalo, $alpha: .5) !default;
+
+$properties: (
+  bg: background-color,
+  border: border-color,
+  fill: fill,
+  stroke: stroke,
+  text: color
+) !default;
